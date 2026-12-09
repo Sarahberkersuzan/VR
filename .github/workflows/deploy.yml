@@ -1,37 +1,30 @@
-
-
-name: Deploy GitHub Pages
-
+name: Deploy
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
-
+    branches: [main] # se déclenche à chaque push sur main
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
+  contents: read # lire le code
+  pages: write # publier sur Pages
+  id-token: write # authentification du déploiement
+concurrency:
+  group: pages
+  cancel-in-progress: true # un nouveau déploiement annule l’ancien
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload files
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4 # récupère le dépôt
+      - uses: actions/setup-node@v4 # installe Node
         with:
-          path: .
-
-      - name: Deploy
-        id: deployment
+          node-version: 22 # Vite récent exige Node ≥ 20.19 ou ≥ 22.12
+      - run: npm ci # installe les dépendances exactes
+      - run: npm run build # fabrique le dossier dist/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist # ce dossier sera publié
+      - id: deployment
         uses: actions/deploy-pages@v4
