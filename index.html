@@ -14,19 +14,53 @@
       <a-asset-item id="structure-glb" src="models/structure.glb"></a-asset-item>
       <a-asset-item id="swing-glb" src="models/balan%C3%A7oire.glb"></a-asset-item>
       <a-asset-item id="arbre-glb" src="models/arbre.glb"></a-asset-item>
+      <a-asset-item id="bench-glb" src="models/banc.glb"></a-asset-item>
+      <a-asset-item id="fence-glb" src="models/cloture.glb"></a-asset-item>
+      <a-asset-item id="plant-glb" src="models/plante.glb"></a-asset-item>
+      <a-asset-item id="carousel-glb" src="models/tourniquet.glb"></a-asset-item>
     </a-assets>
 
-    <a-entity position="0 1.18 -9">
+    <a-entity position="-6 1.18 -17">
       <a-gltf-model src="#structure-glb"></a-gltf-model>
     </a-entity>
 
-    <a-entity position="8 0 -5" scale="0.01 0.01 0.01">
+    <a-entity position="8 0 -6" scale="0.01 0.01 0.01">
       <a-gltf-model src="#swing-glb"></a-gltf-model>
     </a-entity>
 
-    <a-entity position="8 0 -9">
+    <a-entity position="3 0.24 -16">
       <a-gltf-model src="#arbre-glb"></a-gltf-model>
     </a-entity>
+
+    <a-entity position="5 0.64 -15" rotation="0 90 0" scale="2.4 2.4 2.4">
+      <a-gltf-model src="#bench-glb"></a-gltf-model>
+    </a-entity>
+
+    <a-entity position="-6.5 0.28 -7.5" scale="1.6 1.6 1.6">
+      <a-gltf-model src="#carousel-glb"></a-gltf-model>
+    </a-entity>
+
+    <a-entity position="0 0.01 -12.5" scale="0.002 0.002 0.002">
+      <a-gltf-model src="#plant-glb"></a-gltf-model>
+    </a-entity>
+
+    <a-entity position="-10 0 -5" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="-10 0 -10" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="-10 0 -15" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="-10 0 -20" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="10 0 -5" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="10 0 -10" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="10 0 -15" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="10 0 -20" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+
+    <a-entity position="-7.5 0 -3" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="-3.5 0 -3" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="3.5 0 -3" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="7.5 0 -3" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="-7.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="-2.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="2.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+    <a-entity position="7.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
 
     <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
     <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#012B34"></a-plane>
