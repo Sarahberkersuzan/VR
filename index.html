@@ -9,7 +9,7 @@
 </head>
 
 <body>
-  <a-scene background="color: #008477" fog="type: exponential; color: #008477; density: 0.1">
+  <a-scene background="color: #008477" fog="type: exponential; color: #008477; density: 0.15">
     <a-assets timeout="10000">
       <a-asset-item id="structure-glb" src="models/structure.glb"></a-asset-item>
       <a-asset-item id="swing-glb" src="models/balan%C3%A7oire.glb"></a-asset-item>
@@ -20,7 +20,18 @@
       <a-asset-item id="lamp-glb" src="models/Lampe.glb"></a-asset-item>
       <a-asset-item id="lampadaire-glb" src="models/lampadaire.glb"></a-asset-item>
       <a-asset-item id="carousel-glb" src="models/tourniquet.glb"></a-asset-item>
+      <a-asset-item id="oiseau-glb" src="models/oiseau.glb"></a-asset-item>
     </a-assets>
+
+    <a-assets timeout="10000">
+    <audio id="son-drone" src="sounds/son.mp3" preload="auto"></audio>
+  </a-assets>
+
+  <!-- Source sonore 3D attachée à la position du premier cube -->
+  <a-entity
+    position="0 .5 -4"
+    sound="src: #son-drone; autoplay: true; loop: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
+  ></a-entity>
 
     <a-entity position="-6 1.18 -17">
       <a-gltf-model src="#structure-glb"></a-gltf-model>
@@ -41,11 +52,9 @@
     <a-entity position="7 0 -15">
       <a-gltf-model src="#lampadaire-glb" scale="0.18 0.18 0.18"></a-gltf-model>
       <a-cone position="-0.7 1.7 0.55" rotation="-18 0 -22" radius-bottom="0.85" radius-top="0"
-        height="3.84" material="shader: flat; color: #ffffff; transparent: true; opacity: 0.34; side: double; depthWrite: false"
-        beam-flicker="opacity: 0.34"></a-cone>
+        height="3.84" material="shader: flat; color: #ffffff; transparent: true; opacity: 0.08; side: double; depthWrite: false"></a-cone>
       <a-light type="spot" position="0 3.4 0" target="#bench-lamp-target" color="#ffffff"
-        intensity="3" distance="5" angle="25" penumbra="0.35" decay="2"
-        lantern-flicker></a-light>
+        intensity="0.6" distance="5" angle="25" penumbra="0.35" decay="2"></a-light>
       <a-entity id="bench-lamp-target" position="-1.4 0.01 1.1"></a-entity>
     </a-entity>
 
@@ -54,25 +63,25 @@
     </a-entity>
 
     <a-entity position="0 0.01 -12.5" scale="0.002 0.002 0.002">
-      <a-gltf-model src="#plant-glb" glow-model="materials: 4CAF50,8BC34A; color: #43ff82; intensity: 0.75"></a-gltf-model>
+      <a-gltf-model src="#plant-glb"></a-gltf-model>
     </a-entity>
     <a-light type="point" position="0 0.45 -12.5" color="#43ff82" intensity="0.8" distance="3" decay="2"></a-light>
 
     <a-entity position="-1.6 0.24 -5.5">
-      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18" glow-model="materials: mat13,mat12; color: #ffe4a1; intensity: 1.2; flicker: 0.35"></a-gltf-model>
-      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2" lantern-flicker></a-light>
+      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18"></a-gltf-model>
+      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2"></a-light>
     </a-entity>
     <a-entity position="1.6 0.24 -5.5">
-      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18" glow-model="materials: mat13,mat12; color: #ffe4a1; intensity: 1.2; flicker: 0.35"></a-gltf-model>
-      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2" lantern-flicker></a-light>
+      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18"></a-gltf-model>
+      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2"></a-light>
     </a-entity>
     <a-entity position="-1.6 0.24 -9.5">
-      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18" glow-model="materials: mat13,mat12; color: #ffe4a1; intensity: 1.2; flicker: 0.35"></a-gltf-model>
-      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2" lantern-flicker></a-light>
+      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18"></a-gltf-model>
+      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2"></a-light>
     </a-entity>
     <a-entity position="1.6 0.24 -9.5">
-      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18" glow-model="materials: mat13,mat12; color: #ffe4a1; intensity: 1.2; flicker: 0.35"></a-gltf-model>
-      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2" lantern-flicker></a-light>
+      <a-gltf-model src="#lamp-glb" scale="0.18 0.18 0.18"></a-gltf-model>
+      <a-light type="point" position="0 0.16 0" color="#ffe4a1" intensity="0.45" distance="3" decay="2"></a-light>
     </a-entity>
 
     <a-entity position="-10 0 -5" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
@@ -92,6 +101,20 @@
     <a-entity position="-2.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
     <a-entity position="2.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
     <a-entity position="7.5 0 -22" rotation="0 90 0" scale="0.15 0.15 0.25" gltf-model="#fence-glb"></a-entity>
+
+    <!-- L'oiseau vole en cercle au-dessus du parc, à l'intérieur de ses clôtures. -->
+    <a-entity
+      position="0 8 -12"
+      animation="property: rotation; from: 0 0 0; to: 0 360 0; loop: true; dur: 18000; easing: linear"
+    >
+      <a-entity
+        position="6 0 0"
+        scale="0.01 0.01 0.01"
+        animation__vol="property: position; from: 6 0 0; to: 6 0.8 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine"
+      >
+        <a-gltf-model src="#oiseau-glb" rotation="0 180 180" animation-mixer="clip: owl_flyA"></a-gltf-model>
+      </a-entity>
+    </a-entity>
 
     <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
     <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#012B34"></a-plane>
