@@ -13,32 +13,37 @@ AFRAME.registerComponent("plant-garden", {
       this.hasGrown = true;
 
       const variants = [
-        { asset: "plant2-glb", scale: 1.35 },
-        { asset: "plant3-glb", scale: 0.21 },
-        { asset: "plant4-glb", scale: 0.022 },
-        { asset: "plant5-glb", scale: 0.64 },
-        { asset: "plant6-glb", scale: 3.5 },
+        { asset: "plant2-glb", scale: 0.85 },
+        { asset: "plant3-glb", scale: 0.13 },
+        { asset: "plant4-glb", scale: 0.014 },
+        { asset: "plant5-glb", scale: 0.4 },
+        { asset: "plant6-glb", scale: 2.2 },
       ];
-      const columns = [-7.1, -4.25, -1.4, 1.45, 4.3, 7.15];
-      const rows = [-7.2, -3.6, 0, 3.6, 7.2];
-      const plants = rows.flatMap((z, row) =>
-        columns.map((x, column) => {
-          const index = row * columns.length + column;
-          const variant = variants[index % variants.length];
-          return {
-            ...variant,
-            x: x + (row % 2 === 0 ? -0.3 : 0.3),
-            z: z + (column % 2 === 0 ? -0.2 : 0.2),
-            rotation: (row * 63 + column * 47) % 360,
-            index,
-          };
-        })
-      );
+      const positions = [
+        { x: -4, z: 0, size: 1.3 },
+        { x: -2, z: 3.46, size: 1.2 },
+        { x: 2, z: 3.46, size: 1.3 },
+        { x: 4, z: 0, size: 1.2 },
+        { x: 2, z: -3.46, size: 1.2 },
+        { x: -2, z: -3.46, size: 1.3 },
+        { x: -7, z: -7, size: 1.1 },
+        { x: 7, z: 7, size: 1.1 },
+      ];
+      const plants = positions.map((position, index) => {
+        const { size, ...coordinates } = position;
+        const variant = variants[index % variants.length];
+        return {
+          ...variant,
+          ...coordinates,
+          scale: variant.scale * size,
+          rotation: (index * 47) % 360,
+        };
+      });
       const center = this.el.object3D.getWorldPosition(new THREE.Vector3());
       const scene = this.el.sceneEl;
       const reticle = scene.querySelector("#reticule");
-      const growthDuration = 850;
-      const staggerDelay = 110;
+      const growthDuration = 700;
+      const staggerDelay = 180;
 
       reticle.emit("approche");
 
@@ -72,21 +77,71 @@ AFRAME.registerComponent("plant-garden", {
           dur: growthDuration,
           easing: "easeOutCubic",
         });
+        let modelLoaded = false;
+        let growthFinished = false;
+        let riseFinished = false;
+        let tipLightAdded = false;
+        const addTipLight = () => {
+          if (
+            !modelLoaded ||
+            !growthFinished ||
+            !riseFinished ||
+            tipLightAdded
+          ) {
+            return;
+          }
+          tipLightAdded = true;
+
+          const bounds = new THREE.Box3().setFromObject(flower.object3D);
+          const tipGlow = document.createElement("a-light");
+          tipGlow.setAttribute("type", "point");
+          tipGlow.setAttribute(
+            "position",
+            `${center.x + plant.x} ${bounds.max.y} ${center.z + plant.z}`
+          );
+          tipGlow.setAttribute("color", "#43ff82");
+          tipGlow.setAttribute("intensity", "0.55");
+          tipGlow.setAttribute("distance", "2.5");
+          tipGlow.setAttribute("decay", "2");
+          scene.appendChild(tipGlow);
+        };
+        flower.addEventListener(
+          "model-loaded",
+          () => {
+            modelLoaded = true;
+            addTipLight();
+          },
+          { once: true }
+        );
+        flower.addEventListener(
+          "animationcomplete__growth",
+          () => {
+            growthFinished = true;
+            addTipLight();
+          },
+          { once: true }
+        );
+        flower.addEventListener(
+          "animationcomplete__rise",
+          () => {
+            riseFinished = true;
+            addTipLight();
+          },
+          { once: true }
+        );
         scene.appendChild(flower);
 
-        if (plant.index % 3 === 0) {
-          const glow = document.createElement("a-light");
-          glow.setAttribute("type", "point");
-          glow.setAttribute(
-            "position",
-            `${center.x + plant.x} ${center.y + 1.5} ${center.z + plant.z}`
-          );
-          glow.setAttribute("color", "#43ff82");
-          glow.setAttribute("intensity", "0.55");
-          glow.setAttribute("distance", "5");
-          glow.setAttribute("decay", "2");
-          scene.appendChild(glow);
-        }
+        const glow = document.createElement("a-light");
+        glow.setAttribute("type", "point");
+        glow.setAttribute(
+          "position",
+          `${center.x + plant.x} ${center.y + 0.45} ${center.z + plant.z}`
+        );
+        glow.setAttribute("color", "#43ff82");
+        glow.setAttribute("intensity", "0.8");
+        glow.setAttribute("distance", "3");
+        glow.setAttribute("decay", "2");
+        scene.appendChild(glow);
 
         setTimeout(() => growNextPlant(index + 1), staggerDelay);
       };
