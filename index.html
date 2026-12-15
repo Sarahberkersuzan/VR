@@ -15,7 +15,10 @@
   <button id="btn-entrer">ENTRER DANS LE LIEU</button>
 </div>
 
-  <a-scene background="color: #008477" fog="type: exponential; color: #008477; density: 0.15">
+  <a-scene background="color: #008477" fog="type: exponential; color: #008477; density: 0.12">
+
+
+
     <a-assets timeout="10000">
       <a-asset-item id="structure-glb" src="models/structure.glb"></a-asset-item>
       <a-asset-item id="swing-glb" src="models/balan%C3%A7oire.glb"></a-asset-item>
@@ -33,7 +36,6 @@
     <audio id="son-drone" src="sounds/son.mp3" preload="auto"></audio>
   </a-assets>
 
-  <!-- Source sonore 3D attachée à la position du premier cube -->
   <a-entity
     position="0 .5 -4"
     sound="src: #son-drone; autoplay: true; loop: true; volume: 1.5; refDistance: 1.5; rolloffFactor: 1.5"
